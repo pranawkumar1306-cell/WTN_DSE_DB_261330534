@@ -1,0 +1,40 @@
+Assignment 6 – Displaying Data from Multiple Tables Using Joins
+
+Q1. Write a query for addresses of all departments showing EMPNO, ENAME, SAL, DNAME, LOC. Use NATURAL JOIN.
+SELECT E.EMPNO, E.ENAME, E.SAL, D.DNAME, D.LOC FROM EMP E NATURAL JOIN DEPT D;
+
+Q2. Display JOB, MGR, SAL, COMM, DNAME of employees whose JOB is SALESMAN. (Equi Join)
+SELECT E.JOB, E.MGR, E.SAL, E.COMM, D.DNAME FROM EMP E, DEPT D WHERE E.DEPTNO = D.DEPTNO   AND E.JOB = 'SALESMAN';
+
+Q3. Display ENAME, JOB, DEPTNO, DNAME for all employees in LOC DALLAS. (Equi Join)
+SELECT E.ENAME, E.JOB, E.DEPTNO, D.DNAME FROM EMP E, DEPT D WHERE E.DEPTNO = D.DEPTNO   AND D.LOC = 'DALLAS';
+
+Q4. Display employees' ename, empno with their manager's name and manager number. Label Employee, Emp#, Manager, Mgr#. (Self Join)
+SELECT E.ENAME AS "Employee",        E.EMPNO AS "Emp#",        M.ENAME AS "Manager",        M.EMPNO AS "Mgr#" FROM EMP E, EMP M WHERE E.MGR = M.EMPNO;
+
+Q5. Modify previous query to also display KING who has no manager. Order by employee number. (Outer Join)
+SELECT E.ENAME AS "Employee",        E.EMPNO AS "Emp#",        M.ENAME AS "Manager",        M.EMPNO AS "Mgr#" FROM EMP E LEFT OUTER JOIN EMP M ON E.MGR = M.EMPNO ORDER BY E.EMPNO;
+
+Q6. Show structure of SALGRADE table. Then display name, job, department name, salary, and grade for all employees. (Non-Equi Join)
+DESCRIBE SALGRADE;  SELECT E.ENAME, E.JOB, D.DNAME, E.SAL, S.GRADE FROM EMP E, DEPT D, SALGRADE S WHERE E.DEPTNO = D.DEPTNO   AND E.SAL BETWEEN S.LOSAL AND S.HISAL;
+
+Q7. Display ENAME, DNAME of all employees. Also display department names which do not have any employees. (Outer Join)
+SELECT E.ENAME, D.DNAME FROM EMP E RIGHT OUTER JOIN DEPT D ON E.DEPTNO = D.DEPTNO;
+
+Q8. Find names and hire dates for all employees hired before their managers, along with manager names and hire dates. (Self Join with Outer Join)
+SELECT E.ENAME AS "Employee",        E.HIREDATE AS "Emp HireDate",        M.ENAME AS "Manager",        M.HIREDATE AS "Mgr HireDate" FROM EMP E JOIN EMP M ON E.MGR = M.EMPNO WHERE E.HIREDATE < M.HIREDATE;
+
+Q9. Display EMPNO, ENAME, DNAME, LOC for employees working as CLERK. Use USING clause.
+SELECT E.EMPNO, E.ENAME, D.DNAME, D.LOC FROM EMP E JOIN DEPT D USING (DEPTNO) WHERE E.JOB = 'CLERK';
+
+Q10. Display ENAME, SAL, MGR, DNAME of employees whose salary is more than 2000. Use ON clause.
+SELECT E.ENAME, E.SAL, E.MGR, D.DNAME FROM EMP E JOIN DEPT D ON E.DEPTNO = D.DEPTNO WHERE E.SAL > 2000;
+
+Q11. Display EMPNO, ENAME, JOB, DEPTNO, DNAME, LOC of employees. Use LEFT OUTER JOIN.
+SELECT E.EMPNO, E.ENAME, E.JOB, E.DEPTNO, D.DNAME, D.LOC FROM EMP E LEFT OUTER JOIN DEPT D ON E.DEPTNO = D.DEPTNO;
+
+Q12. Display ENAME, DNAME of employees. Use RIGHT OUTER JOIN.
+SELECT E.ENAME, D.DNAME FROM EMP E RIGHT OUTER JOIN DEPT D ON E.DEPTNO = D.DEPTNO;
+
+Q13. Display EMPNO, DNAME, LOC of employees. Use FULL OUTER JOIN.
+SELECT E.EMPNO, D.DNAME, D.LOC FROM EMP E FULL OUTER JOIN DEPT D ON E.DEPTNO = D.DEPTNO;

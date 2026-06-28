@@ -1,0 +1,10 @@
+Assignment 1 – Retrieving Data Using the SQL SELECT Statement
+
+Q1. Determine the Structure of DEPT Table and its Contents.
+DESCRIBE DEPT; SELECT * FROM DEPT;
+
+Q2. Determine the Structure of EMP Table and its Contents.
+DESCRIBE EMP; SELECT * FROM EMP;
+
+Q3. Display the Ename and Deptno from EMP table whose Empno is 7788.
+SELECT ENAME, DEPTNO FROM EMP WHERE EMPNO = 7788;

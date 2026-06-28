@@ -1,0 +1,19 @@
+Assignment 3 – Using Single-Row Functions to Customize the Output
+
+Q1. Write a query to display the current date. Label the column Date.
+SELECT SYSDATE AS "Date" FROM DUAL;
+
+Q2. Display employee number, last name, salary, and salary increased by 15.5% (whole number). Label the column New Salary.
+SELECT EMPNO, ENAME, SAL,        ROUND(SAL * 1.155) AS "New Salary" FROM EMP;
+
+Q3. Modify previous query to add a column alias that subtracts old salary from new salary. Label the column Increase.
+SELECT EMPNO, ENAME, SAL,        ROUND(SAL * 1.155) AS "New Salary",        ROUND(SAL * 1.155) - SAL AS "Increase" FROM EMP;
+
+Q4. Display ename (first letter uppercase, rest lowercase) and length of ename for employees whose name starts with J, A, or M. Sort by ename.
+SELECT INITCAP(ENAME) AS "Name",        LENGTH(ENAME) AS "Length" FROM EMP WHERE ENAME LIKE 'J%'    OR ENAME LIKE 'A%'    OR ENAME LIKE 'M%' ORDER BY ENAME;
+
+Q5. Rewrite query so user is prompted to enter a starting letter. Display all employees whose last name starts with that letter.
+SELECT INITCAP(ENAME) AS "Name",        LENGTH(ENAME) AS "Length" FROM EMP WHERE ENAME LIKE UPPER('&start_letter') || '%' ORDER BY ENAME;
+
+Q6. Display ename and number of months between today and hire date (MONTHS_WORKED, rounded to nearest whole number). Order by months employed.
+SELECT ENAME,        ROUND(MONTHS_BETWEEN(SYSDATE, HIREDATE)) AS "MONTHS_WORKED" FROM EMP ORDER BY MONTHS_BETWEEN(SYSDATE, HIREDATE);

@@ -1,0 +1,10 @@
+Assignment 5 – Using the Set Operators
+
+Q1. Create a matrix query to display job, salary for dept 10, 20, 30, and total salary for each job.
+SELECT JOB,        SUM(CASE WHEN DEPTNO = 10 THEN SAL END) AS "Dept 10",        SUM(CASE WHEN DEPTNO = 20 THEN SAL END) AS "Dept 20",        SUM(CASE WHEN DEPTNO = 30 THEN SAL END) AS "Dept 30",        SUM(SAL) AS "Total" FROM EMP GROUP BY JOB;
+
+Q2. Using set operator display DEPTNO, SUM(SAL) for each dept, JOB, SUM(SAL) for each Job and Total Salary.
+SELECT TO_CHAR(DEPTNO), SUM(SAL) FROM EMP GROUP BY DEPTNO UNION ALL SELECT JOB, SUM(SAL) FROM EMP GROUP BY JOB UNION ALL SELECT 'TOTAL', SUM(SAL) FROM EMP;
+
+Q3. Using Set Operator display JOB and DEPTNO for employees working in deptno 20, 10, 30 in that order.
+SELECT JOB, DEPTNO FROM EMP WHERE DEPTNO = 20 UNION ALL SELECT JOB, DEPTNO FROM EMP WHERE DEPTNO = 10 UNION ALL SELECT JOB, DEPTNO FROM EMP WHERE DEPTNO = 30;

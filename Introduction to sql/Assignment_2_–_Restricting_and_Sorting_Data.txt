@@ -1,0 +1,49 @@
+Assignment 2 – Restricting and Sorting Data
+
+Q1. Display the Ename, Sal, Comm from EMP table who earn commission and sort records in descending order of Salary and Comm using column's numeric position in ORDER BY.
+SELECT ENAME, SAL, COMM FROM EMP WHERE COMM IS NOT NULL ORDER BY 2 DESC, 3 DESC;
+
+Q2. Display all unique job codes from the EMP table.
+SELECT DISTINCT JOB FROM EMP;
+
+Q3. Name column headings Emp #, Employee, Job, and Hire Date using Column Alias.
+SELECT EMPNO "Emp #", ENAME "Employee", JOB "Job", HIREDATE "Hire Date" FROM EMP;
+
+Q4. Display last name concatenated with job ID (separated by comma and space), column alias Employee and Title.
+SELECT ENAME || ', ' || JOB AS "Employee and Title" FROM EMP;
+
+Q5. Display all data from EMP table separated by comma. Label column THE_OUTPUT.
+SELECT EMPNO || ',' || ENAME || ',' || JOB || ',' || HIREDATE || ',' || MGR AS "THE_OUTPUT" FROM EMP;
+
+Q6. Display ename, job, and hiredate for SCOTT or TURNER. Order in ascending order by hiredate.
+SELECT ENAME, JOB, HIREDATE FROM EMP WHERE ENAME IN ('SCOTT', 'TURNER') ORDER BY HIREDATE ASC;
+
+Q7. Display ename and department number for employees in departments 20 or 30 in ascending alphabetical order by ename.
+SELECT ENAME, DEPTNO FROM EMP WHERE DEPTNO IN (20, 30) ORDER BY ENAME ASC;
+
+Q8. Display last name and salary of employees who earn between 2000 and 3000 and are in department 20 or 30. Label columns Employee and Monthly Salary.
+SELECT ENAME AS "Employee", SAL AS "Monthly Salary" FROM EMP WHERE SAL BETWEEN 2000 AND 3000   AND DEPTNO IN (20, 30);
+
+Q9. Display last name and hire date for all employees hired in 1981.
+SELECT ENAME, HIREDATE FROM EMP WHERE HIREDATE BETWEEN '01-JAN-1981' AND '31-DEC-1981';
+
+Q10. Display Ename, Sal of employees who earn more than an amount the user specifies (using Prompt).
+SELECT ENAME, SAL FROM EMP WHERE SAL > &salary;
+
+Q11. Create a report to display last name and job title of all employees who do not have a manager.
+SELECT ENAME, JOB FROM EMP WHERE MGR IS NULL;
+
+Q12. Query that prompts for Manager ID and generates EMPNO, ENAME, SAL, DEPTNO with ability to sort on selected column.
+SELECT EMPNO, ENAME, SAL, DEPTNO FROM EMP WHERE MGR = &manager_id ORDER BY &order_column;
+
+Q13. Prompt for MGR and generate empno, ename, salary, and department for that manager's employees with ability to sort.
+SELECT EMPNO, ENAME, SAL, DEPTNO FROM EMP WHERE MGR = &mgr_id ORDER BY &sort_column;
+
+Q14. Display all employee last names in which the third letter of the name is A.
+SELECT ENAME FROM EMP WHERE ENAME LIKE '__A%';
+
+Q15. Display last name of all employees who have both an A and an S in their ename.
+SELECT ENAME FROM EMP WHERE ENAME LIKE '%A%'   AND ENAME LIKE '%S%';
+
+Q16. Display Ename, Job, Sal for all employees whose job is CLERK and salary is 800, 950, or 1300.
+SELECT ENAME, JOB, SAL FROM EMP WHERE JOB = 'CLERK'   AND SAL IN (800, 950, 1300);
